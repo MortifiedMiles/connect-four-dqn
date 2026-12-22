@@ -10,7 +10,7 @@ class Agent():
         self.epsilon = 1
         self.epsilon_min = 0.1
         self.epsilon_decay = 0.999
-        self.gamma = 1
+        self.gamma = 0.99
         self.batch_size = 50
         self.memory = deque(maxlen = 10000)
         self.model = self.build_model()
@@ -100,9 +100,8 @@ class Agent():
             current_q_vals_c[index][actions[index]] = target_q_vals[index]
         self.model.fit(states, current_q_vals_c, batch_size=self.batch_size, epochs=1, verbose=0)
         self.training_steps += 1
-        if self.training_steps == self.target_update_freq:
+        if self.training_steps % self.target_update_freq == 0:
             self.update_target_network()
-            self.target_update_freq *= 2
         self.decay_epsilon()
 
     def decay_epsilon(self):
