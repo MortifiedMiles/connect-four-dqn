@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+venv/
+.venv/
+
+# Training snapshots. 100 and 2000 are kept because Main.py loads them;
+# the rest are regenerable by rerunning Train.py.
+checkpoints/*
+!checkpoints/100.weights.h5
+!checkpoints/2000.weights.h5
